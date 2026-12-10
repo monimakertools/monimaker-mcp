@@ -2,7 +2,7 @@
 
 [![Monimaker MCP connector](https://glama.ai/mcp/connectors/app.netlify.monimaker-tools/monimaker/badges/score.svg)](https://glama.ai/mcp/connectors/app.netlify.monimaker-tools/monimaker)
 
-Monimaker is a hosted MCP server and HTTP API with 100 pay-per-call tools for AI agents. There is no signup, no account and no API key. You pay per successful call in USDC with the [x402](https://www.x402.org/) protocol. Bad input (HTTP 400) and upstream outages are not charged. Every result carries `source` and `asOf`.
+Monimaker is a hosted MCP server and HTTP API with 102 pay-per-call tools for AI agents. There is no signup, no account and no API key. You pay per successful call in USDC with the [x402](https://www.x402.org/) protocol. Bad input (HTTP 400) and upstream outages are not charged. Every result carries `source` and `asOf`.
 
 It covers crypto and market data, ID and tax checks (RFC, CURP, CPF, NIF, IBAN, EU VAT), documents and web pages, SEC, FDA and Congress data, weather and site data, GPU and LLM prices, SEO and indexing helpers, and prompt, command and spend guards.
 
@@ -65,7 +65,7 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 
 ## Tools
 
-100 MCP tools, taken from the live `tools/list` and the prices in the live `llms.txt` (version 0.22.0). Prices are USDC per successful call. The live 402 is the source of truth.
+102 MCP tools, taken from the live `tools/list` and the prices in the live `llms.txt` (version 0.23.0). Prices are USDC per successful call. The live 402 is the source of truth.
 
 | Tool | Price | What it does |
 |---|---|---|
@@ -109,6 +109,7 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 | `tx_decode` | $0.002 | Transaction decoder: explains what EVM calldata does before you sign. |
 | `vin_decode` | $0.002 | VIN decoder: make, model, year, trim, body, engine, fuel/EV, drive, transmission and plant from a 17-character VIN via NHTSA vPIC, with an offline check-digit test. |
 | `weather_forecast` | $0.002 | Weather forecast by city name, lat/lon or US ZIP: current conditions plus a 1 to 7 day forecast with highs, lows, rain chance and wind. |
+| `prediction_markets` | $0.002 | Prediction market odds API: top Polymarket markets by volume, text search, and one market's odds, spread, liquidity and live order-book depth per outcome. (new in 0.23.0) |
 | `bing_submit_urls` | $0.003 | Submit URLs to Bing for indexing with your own Bing Webmaster API key: validates, de-duplicates, checks your daily quota first, then submits up to 500 URLs. |
 | `comment_periods` | $0.003 | U.S. federal comment periods open now or closing soon (Regulations.gov), soonest deadline first with days left. |
 | `congress_bill` | $0.003 | One U.S. bill from Congress.gov: title, sponsors, committees, status, resulting laws and action history. |
@@ -125,6 +126,7 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 | `prompt_guard` | $0.003 | Detect prompt injection and jailbreak attempts in untrusted text (web pages, emails, tool output) before an agent reads it. |
 | `regulations_search` | $0.003 | Search Regulations.gov documents and dockets by keyword, agency and date, with comment deadlines. |
 | `weather_history` | $0.003 | Historical daily weather from the nearest NOAA station to a city, lat/lon or ZIP: temperature, precipitation, snow and wind for up to 62 days. |
+| `mcp_security` | $0.003 | MCP and agent package security: ALLOW/WARN/BLOCK install verdict (OSV vulnerabilities, typosquat lookalikes, new or abandoned packages, missing repo) plus a feed of recent MCP/agent CVEs. (new in 0.23.0) |
 | `business_calendar` | $0.0033 | Public holidays and bank holidays for about 200 countries and their states: |
 | `company_check` | $0.0033 | Verify a company: EU VAT number (VIES), LEI record (GLEIF) and U.S. SEC EDGAR profile with recent filings, by VAT number, LEI, CIK, ticker or company name. |
 | `domain_check` | $0.0033 | Domain lookup in one call: RDAP/WHOIS registrar and domain age, DNS records with SPF and DMARC, and TLS certificate expiry and trust. |
