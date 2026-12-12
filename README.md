@@ -2,7 +2,7 @@
 
 [![Monimaker MCP connector](https://glama.ai/mcp/connectors/app.netlify.monimaker-tools/monimaker/badges/score.svg)](https://glama.ai/mcp/connectors/app.netlify.monimaker-tools/monimaker)
 
-Monimaker is a hosted MCP server and HTTP API with 107 pay-per-call tools for AI agents. There is no signup, no account and no API key. You pay per successful call in USDC with the [x402](https://www.x402.org/) protocol. Bad input (HTTP 400) and upstream outages are not charged. Every result carries `source` and `asOf`.
+Monimaker is a hosted MCP server and HTTP API with 112 pay-per-call tools for AI agents. There is no signup, no account and no API key. You pay per successful call in USDC with the [x402](https://www.x402.org/) protocol. Bad input (HTTP 400) and upstream outages are not charged. Every result carries `source` and `asOf`.
 
 It covers crypto and market data, ID and tax checks (RFC, CURP, CPF, NIF, IBAN, EU VAT), documents and web pages, SEC, FDA and Congress data, weather and site data, GPU and LLM prices, SEO and indexing helpers, and prompt, command and spend guards.
 
@@ -65,7 +65,7 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 
 ## Tools
 
-107 MCP tools, taken from the live `tools/list` and the prices in the live `llms.txt` (version 0.24.0). Prices are USDC per successful call. The live 402 is the source of truth.
+112 MCP tools, taken from the live `tools/list` and the prices in the live `llms.txt` (version 0.25.0). Prices are USDC per successful call. The live 402 is the source of truth.
 
 | Tool | Price | What it does |
 |---|---|---|
@@ -92,7 +92,7 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 | `crypto_trade_guard` | $0.002 | Crypto pre-trade guard 24/7: order price vs live reference, fat-finger and decimal typos, size, notional and budget caps, stablecoin depeg and sudden moves. |
 | `crypto_trending` | $0.002 | Top gainers, top losers and trending crypto now: 24h change, price, volume, open interest and funding for every liquid perp and spot market, sorted how you choose. |
 | `elevation_point` | $0.002 | Ground elevation in metres for 1 to 25 lat/lon points (USGS 3DEP in the U.S., global terrain tiles elsewhere). |
-| `funding_rates` | $0.002 | Perpetual futures funding rates on Hyperliquid: hourly and 8-hour rate, annualized APR, premium, mark price, open interest and volume for the top markets. Now also dYdX v4 and GMX v2 with a cross-venue funding-arbitrage view (updated in 0.24.0). |
+| `funding_rates` | $0.002 | Perpetual futures funding rates on Hyperliquid, dYdX, GMX, Bitget, Gate.io and KuCoin: hourly and 8-hour rate, APR, open interest and a cross-venue funding arbitrage view (best long/short venue pair, net carry APR). (Bitget, Gate.io, KuCoin new in 0.25.0) |
 | `hn_front_page` | $0.002 | Hacker News front page right now: ranked stories with title, points, comment counts and links. |
 | `llm_prices` | $0.002 | LLM token cost and API pricing: compare model pricing per 1M input and output tokens for GPT, Claude, Gemini, Llama, DeepSeek and 80+ providers, find the cheapest LLM,... |
 | `llms_txt_check` | $0.002 | llms.txt validator: fetch a site's /llms.txt or send the text, check it against the llmstxt.org format (H1, summary, H2 link lists), find broken links, and get a 0-100... |
@@ -115,6 +115,11 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 | `new_token_launches` | $0.002 | New DEX pools from the last 1-60 minutes on Base, Solana, Ethereum, Arbitrum or BSC with liquidity, volume, buys/sells, rug and honeypot flags and token_safety simulation. (new in 0.24.0) |
 | `defi_yields` | $0.002 | DeFi yield comparator: best APY for USDC, USDT, DAI, ETH, WBTC or SOL by chain, project and TVL, with base vs reward APY, 30-day average and IL risk. (new in 0.24.0) |
 | `stablecoin_flows` | $0.002 | Stablecoin net inflows and outflows per chain or per stablecoin over 1, 7 or 30 days with supply, % change and chain TVL. (new in 0.24.0) |
+| `fuel_prices` | $0.002 | Gasoline and diesel prices by country from official open data: US (EIA), UK (government weekly + station feeds by postcode), France (live stations), all 27 EU states (EC Weekly Oil Bulletin), Mexico and Western Australia. (new in 0.25.0) |
+| `news_search` | $0.002 | Recent news (1-168 h) about a company, ticker, topic or coin from GDELT and publisher RSS feeds, deduplicated with title, link, source, time and snippet. (new in 0.25.0) |
+| `uk_new_companies` | $0.002 | Newly incorporated UK companies from Companies House by date, SIC code, town or postcode, name and type. (new in 0.25.0) |
+| `email_batch` | $0.002 | Bulk email verification: up to 25 addresses per call (syntax, MX, disposable, role, typos, SPF/DMARC). (new in 0.25.0) |
+| `evm_calldata` | $0.002 | EVM calldata encoder: Solidity signature + args to exact ABI-encoded calldata, arrays and tuples, optional ready transaction. (new in 0.25.0) |
 | `bing_submit_urls` | $0.003 | Submit URLs to Bing for indexing with your own Bing Webmaster API key: validates, de-duplicates, checks your daily quota first, then submits up to 500 URLs. |
 | `comment_periods` | $0.003 | U.S. federal comment periods open now or closing soon (Regulations.gov), soonest deadline first with days left. |
 | `congress_bill` | $0.003 | One U.S. bill from Congress.gov: title, sponsors, committees, status, resulting laws and action history. |

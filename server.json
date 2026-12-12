@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.netlify.monimaker-tools/monimaker",
   "title": "Monimaker",
-  "description": "107 x402 tools for agents: crypto bridges, wallet risk, new tokens, DeFi yields. 3 free/day",
-  "version": "0.24.0",
+  "description": "112 x402 tools for agents: fuel prices, news, UK companies, crypto bridges, DeFi yields. 3 free/day",
+  "version": "0.25.0",
   "websiteUrl": "https://monimaker-tools.netlify.app",
   "icons": [
     {
