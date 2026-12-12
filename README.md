@@ -2,13 +2,14 @@
 
 [![Monimaker MCP connector](https://glama.ai/mcp/connectors/app.netlify.monimaker-tools/monimaker/badges/score.svg)](https://glama.ai/mcp/connectors/app.netlify.monimaker-tools/monimaker)
 
-Monimaker is a hosted MCP server and HTTP API with 112 pay-per-call tools for AI agents. There is no signup, no account and no API key. You pay per successful call in USDC with the [x402](https://www.x402.org/) protocol. Bad input (HTTP 400) and upstream outages are not charged. Every result carries `source` and `asOf`.
+Monimaker is a hosted MCP server and HTTP API with 118 pay-per-call tools for AI agents. There is no signup, no account and no API key. You pay per successful call in USDC with the [x402](https://www.x402.org/) protocol. Bad input (HTTP 400) and upstream outages are not charged. Every result carries `source` and `asOf`.
 
 It covers crypto and market data, ID and tax checks (RFC, CURP, CPF, NIF, IBAN, EU VAT), documents and web pages, SEC, FDA and Congress data, weather and site data, GPU and LLM prices, SEO and indexing helpers, and prompt, command and spend guards.
 
 - Website: https://monimaker-tools.netlify.app
 - Tool list and prices (agent-readable): https://monimaker-tools.netlify.app/llms.txt
-- MCP endpoint (streamable HTTP): https://monimaker-tools.netlify.app/api/agent/mcp
+- MCP endpoint (streamable HTTP): https://monimaker-tools.netlify.app/api/agent/mcp (all 118 tools)
+- Lightweight MCP packs (about 75% fewer context tokens): https://monimaker-tools.netlify.app/api/agent/mcp/crypto (29 crypto tools), /finance (26), /security (19), /data (30), /core (22)
 - Official MCP Registry name: `app.netlify.monimaker-tools/monimaker`
 - OpenAPI: https://monimaker-tools.netlify.app/openapi.json
 - MCP server card: https://monimaker-tools.netlify.app/.well-known/mcp/server-card.json
@@ -17,6 +18,8 @@ It covers crypto and market data, ID and tax checks (RFC, CURP, CPF, NIF, IBAN, 
 This repository holds the public listing material only (this README and `server.json`). The service itself runs on Netlify and its source is not published here. The MIT license covers the files in this repository.
 
 ## Connect over MCP
+
+Tip: connect to a lightweight pack such as `https://monimaker-tools.netlify.app/api/agent/mcp/crypto` to load only the tools you need (crypto, finance, security, data or core). The full endpoint keeps all 118 tools. In 0.26.0 `company_check` also covers French companies (SIREN/SIRET) and `new_token_launches` adds `mode=trending`.
 
 The server is remote. `initialize` and `tools/list` are free. `tools/call` is paid (tools priced at $0.0033 or less also have 3 free calls per day per IP).
 
@@ -65,7 +68,7 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 
 ## Tools
 
-112 MCP tools, taken from the live `tools/list` and the prices in the live `llms.txt` (version 0.25.0). Prices are USDC per successful call. The live 402 is the source of truth.
+118 MCP tools, taken from the live `tools/list` and the prices in the live `llms.txt` (version 0.26.0). Prices are USDC per successful call. The live 402 is the source of truth.
 
 | Tool | Price | What it does |
 |---|---|---|
@@ -120,6 +123,12 @@ These two are not MCP tools. They are prepaid for a time window and push HMAC-si
 | `uk_new_companies` | $0.002 | Newly incorporated UK companies from Companies House by date, SIC code, town or postcode, name and type. (new in 0.25.0) |
 | `email_batch` | $0.002 | Bulk email verification: up to 25 addresses per call (syntax, MX, disposable, role, typos, SPF/DMARC). (new in 0.25.0) |
 | `evm_calldata` | $0.002 | EVM calldata encoder: Solidity signature + args to exact ABI-encoded calldata, arrays and tuples, optional ready transaction. (new in 0.25.0) |
+| `x402_audit` | $0.002 | Audit any x402 endpoint: valid HTTP 402, price, network, payTo, timeout, EIP-712 domain, CDP Bazaar metadata, /.well-known/x402; verdict, score and issues. SSRF-safe. (new in 0.26.0) |
+| `crypto_sentiment` | $0.001 | Crypto Fear & Greed Index with history, altcoin season index (top alts vs BTC, 30/90 days) and next Bitcoin halving countdown. (new in 0.26.0) |
+| `text_sentiment` | $0.001 | No-LLM sentiment: bullish/bearish (finance, crypto) or positive/negative/neutral, score -1..1, confidence, key terms; batches of 20. (new in 0.26.0) |
+| `text_summarize` | $0.002 | No-LLM extractive summary (TextRank + TF-IDF), bullet points, keywords, reading time and token stats. (new in 0.26.0) |
+| `company_careers` | $0.002 | From a domain: careers page, ATS (Greenhouse, Lever, Ashby, Workable, Workday...), open job count and sample roles. (new in 0.26.0) |
+| `nl_geocode` | $0.001 | Official Dutch geocoding (PDOK Locatieserver, BAG): address or postcode + house number to lat/lon, municipality, province; reverse geocoding. (new in 0.26.0) |
 | `bing_submit_urls` | $0.003 | Submit URLs to Bing for indexing with your own Bing Webmaster API key: validates, de-duplicates, checks your daily quota first, then submits up to 500 URLs. |
 | `comment_periods` | $0.003 | U.S. federal comment periods open now or closing soon (Regulations.gov), soonest deadline first with days left. |
 | `congress_bill` | $0.003 | One U.S. bill from Congress.gov: title, sponsors, committees, status, resulting laws and action history. |
